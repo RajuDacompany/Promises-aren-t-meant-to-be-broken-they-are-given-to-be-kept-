@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Promise Factory 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #ffd6e8, #ffe0f2, #e0c3fc, #f9d423);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      overflow: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sparkle {
+      animation: sparkle 0.6s ease;
+    }
+
+    @keyframes sparkle {
+      0% { box-shadow: 0 0 0px pink; }
+      50% { box-shadow: 0 0 20px hotpink; }
+      100% { box-shadow: 0 0 0px pink; }
+    }
+
+    .pocha-pop {
+      animation: popIn 0.8s ease forwards;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center px-4">
+
+  <div id="floatingHearts"></div>
+
+  <!-- SCREEN 1 -->
+  <div id="s1" class="text-center">
+    <h1 class="text-3xl font-semibold mb-4">
+      Happy Promise Day 🤍✨
+    </h1>
+    <p class="mb-6">
+      Ms. Dekha Jabe, Pocha has been working all night 🧸🏭
+    </p>
+    <button onclick="startFactory()" 
+      class="px-6 py-3 bg-pink-500 text-white rounded-full">
+      Generate My Promises 💖
+    </button>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div id="s2" class="hidden text-center max-w-md">
+
+    <div id="promiseCard"
+      class="bg-white/80 backdrop-blur-lg rounded-xl p-6 shadow-xl text-lg min-h-[120px]">
+      Click below to generate a promise 💌
+    </div>
+
+    <button onclick="nextPromise()" 
+      class="mt-6 px-6 py-3 bg-purple-500 text-white rounded-full">
+      Generate Next 💫
+    </button>
+  </div>
+
+  <!-- FINAL SCREEN -->
+  <div id="finalScreen" class="hidden text-center max-w-md">
+    <h2 class="text-2xl mb-4">Factory is closed now… 💌</h2>
+
+    <div class="flex flex-col gap-3">
+      <button onclick="acceptPromises()" 
+        class="px-6 py-3 bg-green-500 text-white rounded-full">
+        Yes, Pocha 😌🧸
+      </button>
+
+      <button onclick="meanIt()" 
+        class="px-6 py-3 bg-pink-500 text-white rounded-full">
+        Always 🤍
+      </button>
+    </div>
+  </div>
+
+  <!-- ACCEPT RESULT -->
+  <div id="acceptedScreen" class="hidden text-center max-w-md">
+    <h1 class="text-3xl mb-4">
+      Then I promise you… 🤍
+    </h1>
+    <p class="text-lg">
+      This isn’t temporary. Pocha signs this officially. 🧸✨
+    </p>
+  </div>
+
+  <!-- POCHA POP -->
+  <img id="pochaPop" src="teddy.png"
+    class="hidden fixed bottom-4 right-4 w-24 pocha-pop">
+
+  <script src="script.js"></script>
+</body>
+</html>
